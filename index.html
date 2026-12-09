@@ -43,17 +43,18 @@
 
 		<!-- Game container: stats bar and pond -->
 		<main id="game-container">
-			<!-- Stats bar: script.js updates the numbers inside the spans -->
+			<!-- Stats bar: game.js updates the time and best score, flies.js the fly count -->
 			<div id="stats">
 				<p>Flies <span id="score">0</span></p>
 				<p>Time <span id="timer">30</span></p>
 				<p>Best <span id="best">0</span></p>
 			</div>
 
-			<!-- Screen reader announcements (score, time, end of game). Visually hidden. -->
+			<!-- Screen reader announcements (score, time, end of game), filled by announce() in game.js. Visually hidden. -->
 			<p id="announcer" class="visually-hidden" aria-live="polite"></p>
 
-			<!-- tabindex makes the pond reachable with the keyboard;
+			<!-- Pond: flies.js adds the flies here, frog.js listens for clicks and keys.
+			     tabindex makes the pond reachable with the keyboard;
 			     role="application" lets arrow keys reach our code instead of the screen reader -->
 			<div
 				id="pond"
@@ -68,7 +69,7 @@
 				<div class="ripple" id="ripple-2"></div>
 				<div class="ripple" id="ripple-3"></div>
 
-				<!-- Welcome screen: tap or click anywhere on it to start the game -->
+				<!-- Welcome screen: tap or click anywhere on it to start the game (game.js hides it and starts the timer) -->
 				<section id="welcome-screen" aria-labelledby="welcome-title">
 					<div class="panel">
 						<h2 id="welcome-title">Ready?</h2>
@@ -76,7 +77,7 @@
 					</div>
 				</section>
 
-				<!-- End screen: shows when the time runs out -->
+				<!-- End screen: game.js shows it when the time runs out -->
 				<section id="end-screen" class="hidden" aria-labelledby="end-title">
 					<div class="panel">
 						<h2 id="end-title">Time's up!</h2>
@@ -85,10 +86,10 @@
 					</div>
 				</section>
 
-				<!-- The frog and its tongue -->
+				<!-- The frog and its tongue, controlled by frog.js -->
 				<img id="frog" src="images/frog.svg" alt="Frog" />
 				<div id="tongue"></div>
-				<!-- Aim marker for keyboard players, only shown when the pond has keyboard focus -->
+				<!-- Aim marker for keyboard players, moved by the arrow keys in frog.js. Only shown when the pond has keyboard focus -->
 				<div id="aim" aria-hidden="true"></div>
 			</div>
 		</main>
