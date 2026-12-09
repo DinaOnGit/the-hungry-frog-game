@@ -1,6 +1,14 @@
-// game.js: how a round works
-// Shared elements and variables (used by flies.js and frog.js too, so this file loads first),
-// screen reader announcements, welcome screen, timer, best score, end screen and play again
+/* ==========================================
+   game.js: how a round works
+   Loads first, because flies.js and frog.js use
+   the elements and variables at the top.
+
+   - Shared elements and variables (score, time, playing)
+   - Screen reader announcements
+   - Welcome screen and the 30-second timer
+   - Best score, saved in localStorage
+   - End screen and Play again
+   ========================================== */
 
 //Grab the elements
 const pond = document.getElementById("pond");

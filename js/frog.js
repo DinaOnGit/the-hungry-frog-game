@@ -1,4 +1,9 @@
-// frog.js: the frog's tongue (mouse and keyboard) and the frog's color
+/* ==========================================
+   frog.js: the frog
+   - Shooting the tongue with a click or tap
+   - Keyboard play: arrow keys aim, Space or Enter shoots
+   - The frog's color, which changes as the score goes up
+   ========================================== */
 
 //click to shoot the tongue
 const TONGUE_TIME = 250;

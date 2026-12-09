@@ -1,4 +1,9 @@
-// flies.js: creating the flies and catching them
+/* ==========================================
+   flies.js: the flies
+   - Slower flies for people who turned on "reduce motion"
+   - Creating the flies and their random flight paths
+   - Catching flies near the tongue tip (+1 point)
+   ========================================== */
 
 // people who asked their device for less motion get slower flies
 const reduceMotion = window.matchMedia(
