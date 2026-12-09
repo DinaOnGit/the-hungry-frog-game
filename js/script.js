@@ -218,8 +218,7 @@ function getTheBestScore() {
 	//get the score from score field in html
 	let oneScore = Number(scoreEl.textContent); //turn the text into a number
 	let scoreFromStorage = Number(localStorage.getItem("highScore", oneScore)); //turn the text into number
-	// if we have stuff in storage and new score is not 0, and new score is higher than
-	//score from storage, we rewrite the best score.
+	// if we have stuff in storage and new score is not 0, and new score is higher than score from storage, we rewrite the best score.
 	if (scoreFromStorage && oneScore > 0 && oneScore > scoreFromStorage) {
 		localStorage.setItem("highScore", oneScore);
 		return oneScore;

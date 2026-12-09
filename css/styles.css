@@ -137,7 +137,7 @@ body {
 	user-select: none;
 	-webkit-user-select: none;
 	/* The frog's lily:pond background, bottom center */
-	background-image: url("images/lily-pad.svg");
+	background-image: url("../images/lily-pad.svg");
 	background-repeat: no-repeat;
 	background-position: left 50% bottom -25px;
 	background-size: 25%;
