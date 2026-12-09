@@ -51,6 +51,8 @@ function createAllFlies() {
 // check every fly and catch the ones near the tongue tip
 // x and y = where the tip of the tongue is, inside the pond
 function catchFliesAt(x, y) {
+	if (!playing) return; // time's up: a tongue still on its way doesn't count
+
 	const pondBox = pond.getBoundingClientRect();
 	const allFlies = pond.querySelectorAll(".fly");
 
