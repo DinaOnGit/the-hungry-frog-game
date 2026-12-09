@@ -21,7 +21,7 @@ const scoreEl = document.getElementById("score");
 const timerEl = document.getElementById("timer");
 const bestEl = document.getElementById("best");
 const endScreen = document.getElementById("end-screen");
-const finalScore = document.getElementById("final-score");
+const finalScoreEl = document.getElementById("final-score");
 const announcer = document.getElementById("announcer");
 const aim = document.getElementById("aim");
 const welcomeScreen = document.getElementById("welcome-screen");
@@ -87,7 +87,7 @@ function renderTheBestScore() {
 
 // ---------- End screen and Play again ----------
 function showEndScreen() {
-	finalScore.textContent = score;
+	finalScoreEl.textContent = score;
 	playing = false;
 	endScreen.classList.remove("hidden");
 	renderTheBestScore();
