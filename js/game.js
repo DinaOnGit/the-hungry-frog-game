@@ -81,7 +81,7 @@ function updateBestScore() {
 
 // show the best score on the page (when the page opens and when a round ends)
 function renderTheBestScore() {
-	// change the html
+	// show the best score in the stats bar
 	bestEl.textContent = updateBestScore();
 }
 
