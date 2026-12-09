@@ -271,7 +271,7 @@ body {
 	}
 }
 
-/* Welcome screen: covers the whole pond */
+/* Welcome and end screens: cover the whole pond, panel centered */
 #welcome-screen,
 #end-screen {
 	position: absolute;
