@@ -40,12 +40,24 @@ function announce(message) {
 }
 
 // ---------- Welcome screen and timer ----------
-// the welcome screen hides when you click it, and the timer starts
+// in the order things happen: the click, then hiding the screen, then the timer ticking
+
+// 1. clicking the welcome screen hides it and starts the timer
+welcomeScreen.addEventListener("click", function (event) {
+	event.stopPropagation(); // starting the game should not also shoot the tongue
+	hideWelcomeScreen();
+	playing = true;
+	pond.focus(); // keyboard players can aim right away
+	announce("Game started. 30 seconds.");
+	timerId = setInterval(countDown, 1000); // take off one second, every second
+});
+
+// 2. hide the welcome screen by adding the class "hidden" (display: none in the CSS)
 function hideWelcomeScreen() {
 	welcomeScreen.classList.add("hidden");
 }
 
-// one tick of the timer: take off a second, stop at zero
+// 3. one tick of the timer: take off a second, stop at zero (setInterval runs this every second)
 function countDown() {
 	timeLeft = timeLeft - 1; // take away one second
 	timerEl.textContent = timeLeft; // show the new time on the page
@@ -61,16 +73,6 @@ function countDown() {
 		showEndScreen(); // show the end screen with the score
 	}
 }
-
-// clicking the welcome screen hides it and starts the timer
-welcomeScreen.addEventListener("click", function (event) {
-	event.stopPropagation(); // starting the game should not also shoot the tongue
-	hideWelcomeScreen();
-	playing = true;
-	pond.focus(); // keyboard players can aim right away
-	announce("Game started. 30 seconds.");
-	timerId = setInterval(countDown, 1000); // take off one second, every second
-});
 
 // ---------- Best score (saved in localStorage) ----------
 // compare this round's score with the saved best, and save it if it is a new record
