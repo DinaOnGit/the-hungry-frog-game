@@ -69,8 +69,7 @@ welcomeScreen.addEventListener("click", function (event) {
 	playing = true;
 	pond.focus(); // keyboard players can aim right away
 	announce("Game started. 30 seconds.");
-	countDown();
-	timerId = setInterval(countDown, 1000);
+	timerId = setInterval(countDown, 1000); // take off one second, every second
 });
 
 // ---------- Best score (saved in localStorage) ----------
@@ -118,7 +117,7 @@ function playAgain(event) {
 	endScreen.classList.add("hidden");
 	pond.focus(); // back to the pond so keyboard players can keep aiming
 	announce("New game. 30 seconds.");
-	timerId = setInterval(countDown, 1000);
+	timerId = setInterval(countDown, 1000); // take off one second, every second
 }
 
 playAgainButton.addEventListener("click", playAgain);
