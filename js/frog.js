@@ -1,5 +1,6 @@
 /* ==========================================
    frog.js: the frog
+   - Elements: the frog, its tongue and the keyboard aim marker
    - Settings: tongue speed, keyboard aim
    - Shooting the tongue (used by mouse and keyboard)
    - Mouse and touch: click or tap to shoot
@@ -7,6 +8,11 @@
    - The frog's color, which changes as the score goes up
    - When the page opens: place the aim marker
    ========================================== */
+
+// ---------- Elements ----------
+const frog = document.getElementById("frog");
+const tongue = document.getElementById("tongue");
+const aim = document.getElementById("aim");
 
 // ---------- Settings ----------
 const TONGUE_TIME = 250; // how long the tongue takes to go out, and to come back (ms)

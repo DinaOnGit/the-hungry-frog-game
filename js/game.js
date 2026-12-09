@@ -13,17 +13,14 @@
    ========================================== */
 
 // ---------- Elements ----------
-// the parts of the page we read or change (flies.js and frog.js use them too)
+// the parts of the page we read or change (pond and scoreEl are used by flies.js and frog.js too)
 const pond = document.getElementById("pond");
-const frog = document.getElementById("frog");
-const tongue = document.getElementById("tongue");
 const scoreEl = document.getElementById("score");
 const timerEl = document.getElementById("timer");
 const bestEl = document.getElementById("best");
 const endScreen = document.getElementById("end-screen");
 const finalScoreEl = document.getElementById("final-score");
 const announcer = document.getElementById("announcer");
-const aim = document.getElementById("aim");
 const welcomeScreen = document.getElementById("welcome-screen");
 const playAgainButton = document.getElementById("play-again");
 
