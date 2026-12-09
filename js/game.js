@@ -45,16 +45,7 @@ function hideWelcomeScreen() {
 	welcomeScreen.classList.add("hidden");
 }
 
-welcomeScreen.addEventListener("click", function (event) {
-	event.stopPropagation(); // starting the game should not also shoot the tongue
-	hideWelcomeScreen();
-	playing = true;
-	pond.focus(); // keyboard players can aim right away
-	announce("Game started. 30 seconds.");
-	countDown();
-	timerId = setInterval(countDown, 1000);
-});
-
+// one tick of the timer: take off a second, stop at zero
 function countDown() {
 	timeLeft = timeLeft - 1; // take away one second
 	timerEl.textContent = timeLeft; // show the new time on the page
@@ -71,30 +62,32 @@ function countDown() {
 	}
 }
 
+// clicking the welcome screen hides it and starts the timer
+welcomeScreen.addEventListener("click", function (event) {
+	event.stopPropagation(); // starting the game should not also shoot the tongue
+	hideWelcomeScreen();
+	playing = true;
+	pond.focus(); // keyboard players can aim right away
+	announce("Game started. 30 seconds.");
+	countDown();
+	timerId = setInterval(countDown, 1000);
+});
+
 // ---------- Best score (saved in localStorage) ----------
-// read the saved best score, and save the new score if it is higher
-function getTheBestScore() {
-	// get the score from score field in html
-	let oneScore = Number(scoreEl.textContent); // turn the text into a number
-	let scoreFromStorage = Number(localStorage.getItem("highScore")); // turn the text into number
-	// if we have stuff in storage and new score is not 0, and new score is higher than score from storage, we rewrite the best score.
-	if (scoreFromStorage && oneScore > 0 && oneScore > scoreFromStorage) {
-		localStorage.setItem("highScore", oneScore);
-		return oneScore;
-		// also if there is no score stored and new score is higher than 0
-		// we can save it too:
-	} else if (oneScore > 0 && !scoreFromStorage) {
-		localStorage.setItem("highScore", oneScore);
-		return oneScore;
+// compare this round's score with the saved best, and save it if it is a new record
+function updateBestScore() {
+	const saved = Number(localStorage.getItem("highScore")); // localStorage gives back text, so turn it into a number (0 if nothing is saved yet)
+	if (score > saved) {
+		localStorage.setItem("highScore", score); // new record: save it
+		return score;
 	}
-	// in case the new score if lower than saved score, or the new score 0,
-	// return the saved best score instead of leaving it undefined
-	return scoreFromStorage || 0;
+	return saved; // no new record: keep the old best
 }
+
 // show the best score on the page (when the page opens and when a round ends)
 function renderTheBestScore() {
 	// change the html
-	bestEl.textContent = getTheBestScore();
+	bestEl.textContent = updateBestScore();
 }
 
 // ---------- End screen and Play again ----------
