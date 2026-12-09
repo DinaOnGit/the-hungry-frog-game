@@ -1,20 +1,27 @@
 /* ==========================================
    flies.js: the flies
-   - Slower flies for people who turned on "reduce motion"
+   - Settings: how many flies, how close a catch must be, reduce motion
    - Creating the flies and their random flight paths
    - Catching flies near the tongue tip (+1 point)
+   - Start: put the flies in the pond
    ========================================== */
+
+// ---------- Settings ----------
+const FLY_COUNT = 7; // how many flies are in the pond at once
+const CATCH_RADIUS = 40; // how close (in px) the tongue tip must be to a fly
 
 // people who asked their device for less motion get slower flies
 const reduceMotion = window.matchMedia(
 	"(prefers-reduced-motion: reduce)"
 ).matches;
 
-//create one fly and adjust how it moves across the screen
+// ---------- Creating flies ----------
+// a random height for a point on the fly's path, between 4% and 52% of the pond
 function randomPercent() {
 	return `${Math.floor(Math.random() * 49) + 4}%`;
 }
 
+// create one fly with its own random path and speed
 function createFly() {
 	const fly = document.createElement("img");
 	fly.classList.add("fly");
@@ -33,21 +40,15 @@ function createFly() {
 	pond.appendChild(fly);
 }
 
-//create number of flies
-const FLY_COUNT = 7;
-
+// fill the pond with flies
 function createAllFlies() {
 	for (let i = 0; i < FLY_COUNT; i++) {
 		createFly();
 	}
 }
 
-createAllFlies();
-
-//NEW 1: settings for catching flies
-const CATCH_RADIUS = 40; // how close (in px) the tongue tip must be to a fly
-
-//NEW 2: check every fly and catch the ones near the tongue tip
+// ---------- Catching flies ----------
+// check every fly and catch the ones near the tongue tip
 // x and y = where the tip of the tongue is, inside the pond
 function catchFliesAt(x, y) {
 	const pondBox = pond.getBoundingClientRect();
@@ -69,16 +70,15 @@ function catchFliesAt(x, y) {
 			score++; // +1 point
 			scoreEl.textContent = score; // show it on the page
 			announce("Caught one! " + score + (score === 1 ? " fly." : " flies."));
-			fly.src = "images/plus1.png";
+			fly.src = "images/plus1.png"; // show +1 where the fly was
 
 			setTimeout(() => {
-				fly.src = "images/plus1.png";
-
-				setTimeout(() => {
-					fly.remove(); // the fly is gone
-					createFly(); // a new fly arrives
-				}, 200);
-			}, 200);
+				fly.remove(); // the fly is gone
+				createFly(); // a new fly arrives
+			}, 400);
 		}
 	});
 }
+
+// ---------- Start ----------
+createAllFlies(); // put the flies in the pond when the page opens

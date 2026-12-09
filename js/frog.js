@@ -1,34 +1,77 @@
 /* ==========================================
    frog.js: the frog
-   - Shooting the tongue with a click or tap
-   - Keyboard play: arrow keys aim, Space or Enter shoots
+   - Settings: tongue speed, keyboard aim
+   - Shooting the tongue (used by mouse and keyboard)
+   - Mouse and touch: click or tap to shoot
+   - Keyboard: arrow keys aim, Space or Enter shoots
    - The frog's color, which changes as the score goes up
+   - Start: place the aim marker
    ========================================== */
 
-//click to shoot the tongue
-const TONGUE_TIME = 250;
-let tongueBusy = false;
+// ---------- Settings ----------
+const TONGUE_TIME = 250; // how long the tongue takes to go out, and to come back (ms)
+let tongueBusy = false; // true while the tongue is out, so it can't shoot again
 
-//what should happen when we click?
+// keyboard aim
+let aimX = 50; // aim position in % of the pond width
+let aimY = 40; // aim position in % of the pond height
+const AIM_STEP = 5; // how far one arrow key press moves the aim (%)
+
+// ---------- Shooting the tongue ----------
+// shoot the tongue at a point inside the pond (works for clicks and keys)
+function shootAt(clickX, clickY) {
+	if (tongueBusy) return;
+	tongueBusy = true;
+
+	// frog's mouth
+	const mouthX = frog.offsetLeft + frog.offsetWidth / 2;
+	// mouth sits ~60% down the frog image, so it works at any frog size
+	const mouthY = frog.offsetTop + frog.offsetHeight * 0.6;
+
+	// which way and how far?
+	const dx = clickX - mouthX;
+	const dy = clickY - mouthY;
+	const length = Math.hypot(dx, dy);
+	const angle = Math.atan2(dy, dx);
+
+	// setup the tongue
+	tongue.style.left = mouthX + "px";
+	tongue.style.top = mouthY + "px";
+	tongue.style.setProperty("--angle", angle + "rad");
+	tongue.style.setProperty("--tongue-length", length + "px");
+	tongue.style.width = length + "px";
+
+	// shoot it
+	tongue.classList.add("tongue-out");
+
+	// wait, pull back and unlock
+	setTimeout(function () {
+		catchFliesAt(clickX, clickY); // the tongue has arrived: did it hit a fly?
+		tongue.classList.remove("tongue-out");
+		setTimeout(function () {
+			tongueBusy = false;
+		}, TONGUE_TIME);
+	}, TONGUE_TIME);
+	changeFrogColor();
+}
+
+// ---------- Mouse and touch ----------
+// a click or tap in the pond shoots the tongue there
 pond.addEventListener("click", function (event) {
 	if (!playing) return;
 
-	//pond location
+	// where the click was, measured from the pond's top left corner
 	const pondBox = pond.getBoundingClientRect();
 	shootAt(event.clientX - pondBox.left, event.clientY - pondBox.top);
 	changeFrogColor();
 });
 
-//Keyboard play: arrow keys move the aim marker, Space or Enter shoots
-let aimX = 50; // aim position in % of the pond width
-let aimY = 40; // aim position in % of the pond height
-const AIM_STEP = 5; // how far one arrow key press moves the aim (%)
-
+// ---------- Keyboard ----------
+// arrow keys move the aim marker, Space or Enter shoots
 function moveAim() {
 	aim.style.left = aimX + "%";
 	aim.style.top = aimY + "%";
 }
-moveAim();
 
 pond.addEventListener("keydown", function (event) {
 	if (!playing) return;
@@ -48,43 +91,8 @@ pond.addEventListener("keydown", function (event) {
 	changeFrogColor();
 });
 
-//shoot the tongue at a point inside the pond (works for clicks and keys)
-function shootAt(clickX, clickY) {
-	if (tongueBusy) return;
-	tongueBusy = true;
-
-	// frog's mouth
-	const mouthX = frog.offsetLeft + frog.offsetWidth / 2;
-	// mouth sits ~60% down the frog image, so it works at any frog size
-	const mouthY = frog.offsetTop + frog.offsetHeight * 0.6;
-
-	//lets calculate which way and how far?
-	const dx = clickX - mouthX;
-	const dy = clickY - mouthY;
-	const length = Math.hypot(dx, dy);
-	const angle = Math.atan2(dy, dx);
-
-	//setup the tongue
-	tongue.style.left = mouthX + "px";
-	tongue.style.top = mouthY + "px";
-	tongue.style.setProperty("--angle", angle + "rad");
-	tongue.style.setProperty("--tongue-length", length + "px");
-	tongue.style.width = length + "px";
-
-	//shoot it
-	tongue.classList.add("tongue-out");
-
-	//wait, pull back and unlock
-	setTimeout(function () {
-		catchFliesAt(clickX, clickY); //NEW 3: the tongue has arrived, did it hit a fly?
-		tongue.classList.remove("tongue-out");
-		setTimeout(function () {
-			tongueBusy = false;
-		}, TONGUE_TIME);
-	}, TONGUE_TIME);
-	changeFrogColor();
-}
-
+// ---------- Frog color ----------
+// the frog changes color as the score goes up
 function changeFrogColor() {
 	if (score >= 5 && score < 15) {
 		frog.src = "images/frog_blue.svg";
@@ -102,3 +110,6 @@ function changeFrogColor() {
 		frog.src = "images/frog.svg";
 	}
 }
+
+// ---------- Start ----------
+moveAim(); // place the aim marker in the pond when the page opens
