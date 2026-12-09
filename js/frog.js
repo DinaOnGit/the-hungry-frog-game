@@ -5,7 +5,7 @@
    - Mouse and touch: click or tap to shoot
    - Keyboard: arrow keys aim, Space or Enter shoots
    - The frog's color, which changes as the score goes up
-   - Start: place the aim marker
+   - When the page opens: place the aim marker
    ========================================== */
 
 // ---------- Settings ----------
@@ -111,5 +111,5 @@ function changeFrogColor() {
 	}
 }
 
-// ---------- Start ----------
+// ---------- When the page opens ----------
 moveAim(); // place the aim marker in the pond when the page opens

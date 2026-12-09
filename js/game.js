@@ -9,7 +9,7 @@
    - Welcome screen and the 30-second timer
    - Best score, saved in localStorage
    - End screen and Play again
-   - Start: show the saved best score
+   - When the page opens: show the saved best score
    ========================================== */
 
 // ---------- Elements ----------
@@ -118,5 +118,5 @@ function playAgain(event) {
 
 playAgainButton.addEventListener("click", playAgain);
 
-// ---------- Start ----------
+// ---------- When the page opens ----------
 renderTheBestScore(); // show the saved best score when the page opens

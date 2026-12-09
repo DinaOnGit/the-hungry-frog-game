@@ -3,7 +3,7 @@
    - Settings: how many flies, how close a catch must be, reduce motion
    - Creating the flies and their random flight paths
    - Catching flies near the tongue tip (+1 point)
-   - Start: put the flies in the pond
+   - When the page opens: put the flies in the pond
    ========================================== */
 
 // ---------- Settings ----------
@@ -82,5 +82,5 @@ function catchFliesAt(x, y) {
 	});
 }
 
-// ---------- Start ----------
+// ---------- When the page opens ----------
 createAllFlies(); // put the flies in the pond when the page opens
