@@ -28,8 +28,8 @@ const welcomeScreen = document.getElementById("welcome-screen");
 const playAgainButton = document.getElementById("play-again");
 
 // ---------- Game state ----------
-let score = 0; // how many flies we have caught
-let timeLeft = 30; // seconds left in the game
+let score = 0;
+let timeLeft = 30;
 let timerId = null; // empty box for the timer's number, filled when game starts
 let playing = false; // true only while a round is running
 
@@ -44,17 +44,17 @@ function announce(message) {
 // 1. clicking the welcome screen hides it and starts the timer
 welcomeScreen.addEventListener("click", function (event) {
 	event.stopPropagation(); // starting the game should not also shoot the tongue
-	welcomeScreen.classList.add("hidden"); // hide it ("hidden" is display: none in the CSS)
+	welcomeScreen.classList.add("hidden"); // "hidden" is display: none in the CSS
 	playing = true;
 	pond.focus(); // keyboard players can aim right away
 	announce("Game started. 30 seconds.");
-	timerId = setInterval(countDown, 1000); // take off one second, every second
+	timerId = setInterval(countDown, 1000);
 });
 
 // 2. one tick of the timer: take off a second, stop at zero (setInterval runs this every second)
 function countDown() {
-	timeLeft = timeLeft - 1; // take away one second
-	timerEl.textContent = timeLeft; // show the new time on the page
+	timeLeft = timeLeft - 1;
+	timerEl.textContent = timeLeft;
 
 	// tell screen reader users the time now and then, not every second
 	if (timeLeft === 10 || timeLeft === 5) {
@@ -62,9 +62,8 @@ function countDown() {
 	}
 
 	if (timeLeft === 0) {
-		// when time runs out
-		clearInterval(timerId); // stop the timer
-		showEndScreen(); // show the end screen with the score
+		clearInterval(timerId);
+		showEndScreen();
 	}
 }
 
@@ -73,15 +72,14 @@ function countDown() {
 function updateBestScore() {
 	const saved = Number(localStorage.getItem("highScore")); // localStorage gives back text, so turn it into a number (0 if nothing is saved yet)
 	if (score > saved) {
-		localStorage.setItem("highScore", score); // new record: save it
+		localStorage.setItem("highScore", score);
 		return score;
 	}
-	return saved; // no new record: keep the old best
+	return saved;
 }
 
 // show the best score on the page (when the page opens and when a round ends)
 function renderTheBestScore() {
-	// show the best score in the stats bar
 	bestEl.textContent = updateBestScore();
 }
 
@@ -102,7 +100,6 @@ function showEndScreen() {
 	playAgainButton.focus(); // keyboard players land on Play again
 }
 
-// Play again: reset and start a new round
 function playAgain(event) {
 	event.stopPropagation(); // restarting should not also shoot the tongue
 	playing = true;
@@ -113,10 +110,10 @@ function playAgain(event) {
 	endScreen.classList.add("hidden");
 	pond.focus(); // back to the pond so keyboard players can keep aiming
 	announce("New game. 30 seconds.");
-	timerId = setInterval(countDown, 1000); // take off one second, every second
+	timerId = setInterval(countDown, 1000);
 }
 
 playAgainButton.addEventListener("click", playAgain);
 
 // ---------- When the page opens ----------
-renderTheBestScore(); // show the saved best score when the page opens
+renderTheBestScore();

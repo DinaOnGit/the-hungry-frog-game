@@ -21,7 +21,6 @@ function randomPercent() {
 	return `${Math.floor(Math.random() * 49) + 4}%`;
 }
 
-// create one fly with its own random path and speed
 function createFly() {
 	const fly = document.createElement("img");
 	fly.classList.add("fly");
@@ -40,7 +39,6 @@ function createFly() {
 	pond.appendChild(fly);
 }
 
-// fill the pond with flies
 function createAllFlies() {
 	for (let i = 0; i < FLY_COUNT; i++) {
 		createFly();
@@ -48,7 +46,6 @@ function createAllFlies() {
 }
 
 // ---------- Catching flies ----------
-// check every fly and catch the ones near the tongue tip
 // x and y = where the tip of the tongue is, inside the pond
 function catchFliesAt(x, y) {
 	if (!playing) return; // time's up: a tongue still on its way doesn't count
@@ -69,18 +66,18 @@ function catchFliesAt(x, y) {
 
 		if (distance < CATCH_RADIUS) {
 			fly.dataset.caught = "true";
-			score++; // +1 point
-			scoreEl.textContent = score; // show it on the page
+			score++;
+			scoreEl.textContent = score;
 			announce("Caught one! " + score + (score === 1 ? " fly." : " flies."));
 			fly.src = "images/plus1.png"; // show +1 where the fly was
 
 			setTimeout(() => {
-				fly.remove(); // the fly is gone
-				createFly(); // a new fly arrives
+				fly.remove();
+				createFly();
 			}, 400);
 		}
 	});
 }
 
 // ---------- When the page opens ----------
-createAllFlies(); // put the flies in the pond when the page opens
+createAllFlies();

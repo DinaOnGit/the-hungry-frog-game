@@ -12,7 +12,6 @@
 const TONGUE_TIME = 250; // how long the tongue takes to go out, and to come back (ms)
 let tongueBusy = false; // true while the tongue is out, so it can't shoot again
 
-// keyboard aim
 let aimX = 50; // aim position in % of the pond width
 let aimY = 40; // aim position in % of the pond height
 const AIM_STEP = 5; // how far one arrow key press moves the aim (%)
@@ -23,7 +22,6 @@ function shootAt(clickX, clickY) {
 	if (tongueBusy) return;
 	tongueBusy = true;
 
-	// frog's mouth
 	const mouthX = frog.offsetLeft + frog.offsetWidth / 2;
 	// mouth sits ~60% down the frog image, so it works at any frog size
 	const mouthY = frog.offsetTop + frog.offsetHeight * 0.6;
@@ -34,14 +32,12 @@ function shootAt(clickX, clickY) {
 	const length = Math.hypot(dx, dy);
 	const angle = Math.atan2(dy, dx);
 
-	// setup the tongue
 	tongue.style.left = mouthX + "px";
 	tongue.style.top = mouthY + "px";
 	tongue.style.setProperty("--angle", angle + "rad");
 	tongue.style.setProperty("--tongue-length", length + "px");
 	tongue.style.width = length + "px";
 
-	// shoot it
 	tongue.classList.add("tongue-out");
 
 	// wait, pull back and unlock
@@ -56,7 +52,6 @@ function shootAt(clickX, clickY) {
 }
 
 // ---------- Mouse and touch ----------
-// a click or tap in the pond shoots the tongue there
 pond.addEventListener("click", function (event) {
 	if (!playing) return;
 
@@ -92,7 +87,6 @@ pond.addEventListener("keydown", function (event) {
 });
 
 // ---------- Frog color ----------
-// the frog changes color as the score goes up
 function changeFrogColor() {
 	if (score >= 5 && score < 15) {
 		frog.src = "images/frog_blue.svg";
@@ -112,4 +106,4 @@ function changeFrogColor() {
 }
 
 // ---------- When the page opens ----------
-moveAim(); // place the aim marker in the pond when the page opens
+moveAim();
